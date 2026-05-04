@@ -11,7 +11,6 @@ class SplashController extends GetxController {
   @override
   void onReady() {
     super.onReady();
-
     prepareTranslationModels();
   }
 

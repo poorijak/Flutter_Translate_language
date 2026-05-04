@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,7 +12,8 @@ class TranslatorController extends GetxController {
   CameraController? cameraController;
   final TextRecognizer _textRecognizer = TextRecognizer();
   OnDeviceTranslator? _onDeviceTranslator;
-  final OnDeviceTranslatorModelManager _modelManager = OnDeviceTranslatorModelManager();
+  final OnDeviceTranslatorModelManager _modelManager =
+      OnDeviceTranslatorModelManager();
   final ImagePicker _picker = ImagePicker();
 
   RxBool isCameraInitialized = false.obs;
@@ -77,7 +77,7 @@ class TranslatorController extends GetxController {
 
   Future<void> captureAndProcess() async {
     if (isDownloading.value || isProcessing.value) return;
-    
+
     final modelsReady = await _ensureModelDownloaded();
     if (!modelsReady) return;
 
@@ -104,6 +104,9 @@ class TranslatorController extends GetxController {
           toolbarWidgetColor: Colors.white,
           initAspectRatio: CropAspectRatioPreset.original,
           lockAspectRatio: false,
+          statusBarColor:
+              Colors.blueAccent, // กำหนดสี Status Bar ให้เป็นสีเดียวกับ Toolbar
+          hideBottomControls: false,
         ),
         IOSUiSettings(title: 'Crop Image'),
       ],
@@ -119,15 +122,17 @@ class TranslatorController extends GetxController {
     try {
       final inputImage = InputImage.fromFilePath(path);
       final recognizedText = await _textRecognizer.processImage(inputImage);
-      
+
       if (recognizedText.text.trim().isNotEmpty) {
         _setupTranslator(); // Re-init with current languages
-        final result = await _onDeviceTranslator!.translateText(recognizedText.text);
+        final result = await _onDeviceTranslator!.translateText(
+          recognizedText.text,
+        );
         translatedText.value = result;
       } else {
         translatedText.value = "ไม่พบข้อความในภาพ";
       }
-      
+
       Get.to(() => ResultScreen(imagePath: path));
     } catch (e) {
       Get.snackbar("Error", e.toString());

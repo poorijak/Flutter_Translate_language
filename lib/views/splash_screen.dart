@@ -5,7 +5,6 @@ import 'package:translate_orc_app/controllers/splash_controller.dart';
 class SplashScreen extends StatelessWidget {
   SplashScreen({super.key});
 
-  // ผูก Controller เข้ากับหน้านี้
   final SplashController controller = Get.put(SplashController());
 
   @override
